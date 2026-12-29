@@ -2,8 +2,9 @@ module ast
 
 import papyrus.token
 
-pub type Expr = InfixExpr | IntegerLiteral | FloatLiteral | BoolLiteral | StringLiteral | Ident | CallExpr | SelectorExpr | IndexExpr |
-	ParExpr | PrefixExpr | EmptyExpr | ArrayInit | NoneLiteral | CastExpr
+// V defaults to the first variant, so it must not contain another Expr.
+pub type Expr = EmptyExpr | InfixExpr | IntegerLiteral | FloatLiteral | BoolLiteral | StringLiteral | Ident | CallExpr | SelectorExpr | IndexExpr |
+	ParExpr | PrefixExpr | ArrayInit | NoneLiteral | CastExpr
 
 
 

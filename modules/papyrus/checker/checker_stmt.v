@@ -12,6 +12,10 @@ fn (mut c Checker) top_stmt(mut node ast.TopStmt) {
 			c.cur_obj = c.table.find_type_idx(node.name)
 			c.auto_state_is_exist = false
 
+			if token.Kind.key_native in node.flags {
+				c.error('`native` is not supported on script declarations; use it on functions instead', node.pos)
+			}
+
 			mut tsym := c.table.get_type_symbol(c.cur_obj)
 			for {
 				if tsym.kind == .placeholder {

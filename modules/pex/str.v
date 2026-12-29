@@ -26,7 +26,7 @@ fn (mut b PexStrBuilder) start_block(name string) {
 	b.writeln("==============================${name}==============================")
 }
 
-fn (mut b PexStrBuilder) end_block(name string) {
+fn (mut b PexStrBuilder) end_block() {
 	b.writeln("============================================================")
 }
 
@@ -225,7 +225,7 @@ pub fn (p PexFile) str() string {
 	b.writeln("user_name: " + p.user_name.str())
 	b.writeln("machine_name: " + p.machine_name.str())
 
-	b.end_block("Header")
+	b.end_block()
 
 	b.start_block("String table")
 	b.writeln("String table[${p.string_table.len}]:")
@@ -243,7 +243,7 @@ pub fn (p PexFile) str() string {
 
 		i++
 	}
-	b.end_block("String table")
+	b.end_block()
 
 
 	if p.has_debug_info != 0 {
@@ -269,7 +269,7 @@ pub fn (p PexFile) str() string {
 		b.writeln("")
 		b.indent_size--
 
-		b.end_block("Debug Info")
+		b.end_block()
 	}
 
 	b.start_block("Objects")
@@ -285,7 +285,7 @@ pub fn (p PexFile) str() string {
 	b.writeln("\t")
 	b.indent_size--
 
-	b.end_block("Objects")
+	b.end_block()
 
 	return b.builder.str()
 }

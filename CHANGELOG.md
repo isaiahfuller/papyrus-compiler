@@ -15,6 +15,10 @@
 
 ### Fixes
 
+- Using `Native` on a `Scriptname` line now reports a source error instead of crashing the compiler. `Native` remains supported on functions.
+- The compiler now prints the elapsed time instead of the literal text `$ms`.
+- Errors for invalid hexadecimal numbers such as `0x1G` now identify the offending letter (`G`).
+- Fixed an error that prevented building the Papyrus compiler from source with V 0.5.2.
 - String literals now support C-style escape sequences inside double-quoted strings:
   - `\"` produces a literal double quote (so `"He said: \"hi\""` becomes the string `He said: "hi"`).
   - `\n` produces a newline.

@@ -60,6 +60,31 @@ fn compile_expr(src string) []errors.Error {
 	return compile_stmt(src)
 }
 
+fn test_native_script_flag() {
+	mut table := ast.new_table()
+	mut scope := &ast.Scope{}
+	src := 'Scriptname DDWetSpot Native Hidden\nInt Function GetVersion() Global Native\n'
+	mut file := parser.parse_text('DDWetSpot.psc', src, mut table, prefs, mut scope)
+	mut c := checker.new_checker(table, prefs)
+	c.check(mut file)
+	assert c.errors.len == 1
+	assert c.errors[0].file_path == 'DDWetSpot.psc'
+	assert c.errors[0].pos.line_nr == 0
+	assert c.errors[0].message == '`native` is not supported on script declarations; use it on functions instead'
+}
+
+fn test_native_header_and_function() {
+	mut table := ast.new_table()
+	mut scope := &ast.Scope{}
+	header := 'Scriptname DDWetSpot Native Hidden\nInt Function GetVersion() Global Native\n'
+	parser.parse_text('DDWetSpot.psc', header, mut table, prefs, mut scope)
+	src := 'Scriptname Client Hidden\nFunction Reset() Global Native\nInt Function Version()\nreturn DDWetSpot.GetVersion()\nEndFunction\n'
+	mut file := parser.parse_text('Client.psc', src, mut table, prefs, mut scope)
+	mut c := checker.new_checker(table, prefs)
+	c.check(mut file)
+	assert c.errors.len == 0
+}
+
 fn test_call_expr() {
 	errs := compile_expr('obj.FuncIntArg()')
 	assert errs.len == 1

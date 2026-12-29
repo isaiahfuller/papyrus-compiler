@@ -56,5 +56,5 @@ fn main() {
 	}
 
 	ms := f32(sw.elapsed().microseconds()) / 1000
-	println('finish $ms ms')
+	println('finish ${ms} ms')
 }

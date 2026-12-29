@@ -482,9 +482,6 @@ fn (mut s Scanner) ident_string() string {
 
 @[direct_array_access]
 fn (mut s Scanner) ident_dec_number() string {
-	mut has_wrong_digit := false
-	mut first_wrong_digit_pos := 0
-	mut first_wrong_digit := `\0`
 	start_pos := s.pos
 	// scan integer part
 	for s.pos < s.text.len {
@@ -515,12 +512,6 @@ fn (mut s Scanner) ident_dec_number() string {
 		}
 	}
 
-	if has_wrong_digit {
-		// error check: wrong digit
-		s.pos = first_wrong_digit_pos // adjust error position
-		s.error('this number has unsuitable digit `$first_wrong_digit.str()`')
-	}
-
 	number := s.num_lit(start_pos, s.pos)
 	return number
 }
@@ -529,7 +520,6 @@ fn (mut s Scanner) ident_dec_number() string {
 fn (mut s Scanner) ident_hex_number() string {
 	mut has_wrong_digit := false
 	mut first_wrong_digit_pos := 0
-	mut first_wrong_digit := `\0`
 
 	start_pos := s.pos
 	
@@ -549,7 +539,6 @@ fn (mut s Scanner) ident_hex_number() string {
 			else if !has_wrong_digit {
 				has_wrong_digit = true
 				first_wrong_digit_pos = s.pos
-				first_wrong_digit = c
 			}
 		}
 
@@ -562,7 +551,7 @@ fn (mut s Scanner) ident_hex_number() string {
 	}
 	else if has_wrong_digit {
 		s.pos = first_wrong_digit_pos // adjust error position
-		s.error('this hexadecimal number has unsuitable digit `$first_wrong_digit.str()`')
+		s.error('this hexadecimal number has unsuitable digit `${s.text[s.pos].ascii_str()}`')
 	}
 
 	number := s.num_lit(start_pos, s.pos)

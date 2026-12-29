@@ -13,6 +13,12 @@ const prefs = pref.Preferences {
 	output_mode: .silent
 }
 
+fn test_default_infix_operands() {
+	expr := ast.InfixExpr{}
+	assert expr.left is ast.EmptyExpr
+	assert expr.right is ast.EmptyExpr
+}
+
 const other_src = 
 "Scriptname OtherScript
 string Function MethodFoo(bool arg1, bool arg2, bool arg3)

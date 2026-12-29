@@ -29,7 +29,7 @@ fn write_cache(path string, cache &CacheFile) {
 		util.fatal_error("failed to create file: ${err}")
 	}
 
-	file.write_struct(cache) or {
+	file.write_struct(*cache) or {
 		util.fatal_error("failed to write file: ${err}")
 	}
 
